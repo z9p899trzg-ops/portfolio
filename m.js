@@ -17,7 +17,7 @@ const fit=()=>{$$('.fit').forEach(e=>{e.style.transform='none';e.style.height='a
 (async()=>{const c=$('#sea'),gl=c.getContext('webgl2',{antialias:false,alpha:false});const S=$('#top'),door=$('#door');
   const go=()=>scrollTo({top:S.offsetHeight-innerHeight*.35,behavior:calm?'auto':'smooth'});door.onclick=go;
   if(!gl){flat();return}
-  await document.fonts.load('200px C');const[sky,house]=await Promise.all([img('a/sky.webp'),img('a/house.webp')]);
+  await document.fonts.load('200px C');const[sky,house]=await Promise.all([...['sky','house'].map(n=>img('a/'+n+(innerWidth<=760?'_m':'')+'.webp'))]);
   const P=prog(gl,`in vec2 a;void main(){gl_Position=vec4(a,0,1);}`,`
 uniform vec2 R;uniform float t,Z,wl,lit,nx;uniform vec2 F;uniform vec4 H;uniform sampler2D sk,ho,ty;uniform vec4 rp[8];uniform vec2 dc,ds;out vec4 o;
 float h1(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
@@ -81,7 +81,7 @@ void main(){vec3 p=f(g),px=f(g+vec2(.01,0)),py=f(g+vec2(0,.01));vec3 n=normalize
    ['kanazawa','#3a287a','#e3c95f','#f1e6b8','who tied the trees?','Kanazawa Samuraiz','Every winter Kenroku-en garden ties its branches up with rope, so the snow doesn’t break them.'],
    ['detroit_city','#1b7f7b','#f3e2c0','#fff3dc','where do I park?','Detroit, City Edition','In a theatre. The Michigan Theatre opened in 1926 with 4,050 seats. Now it is a parking garage.']],N=C.length,rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
   const NR=[25,2,1,21,17,4,14,2],CT=['Athens','Paris','Belgrade','Istanbul','Kaunas','Trieste','Kanazawa','Detroit'],nx=$('#nx');dots.innerHTML=C.map((k,i)=>`<button aria-label="${k[5]}" data-i="${i}">${NR[i]}</button>`).join('');dots.onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
-  let was=-1;const text=i=>{if(i===was)return;was=i;ds.classList.add('off');[...dots.children].forEach((b,j)=>j===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));$('#ct').textContent=i+1+'/'+N;const j=(i+1)%N;nx.setAttribute('aria-label','Next jersey: '+C[j][5]);setTimeout(()=>{const k=C[was];ds.firstChild.textContent=k[5]+'. Concept, 2026';ds.lastChild.textContent=k[6];ds.style.color=k[3];ctl.style.setProperty('--k',k[3]);nx.style.setProperty('--c',C[j][1]);nx.style.setProperty('--k',C[j][2]);nx.style.setProperty('--th',C[j][2]);nx.querySelector('em').textContent=CT[j];nx.querySelector('b').textContent=NR[j];nx.querySelector('.u').textContent=C[j][4][0].toUpperCase()+C[j][4].slice(1);ds.classList.remove('off')},calm?0:160)};
+  let was=-1;const text=i=>{if(i===was)return;was=i;ds.classList.add('off');[...dots.children].forEach((b,j)=>j===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));$('#ct').textContent=i+1+'/'+N;const j=(i+1)%N;nx.setAttribute('aria-label','Next '+CT[j]+' '+NR[j]);setTimeout(()=>{const k=C[was];ds.firstChild.textContent=k[5]+'. Concept, 2026';ds.lastChild.textContent=k[6];ds.style.color=k[3];ctl.style.setProperty('--k',k[3]);nx.style.setProperty('--c',C[j][1]);nx.style.setProperty('--k',C[j][2]);nx.style.setProperty('--th',C[j][2]);nx.querySelector('em').textContent=CT[j];nx.querySelector('b').textContent=NR[j];nx.querySelector('.u').textContent=C[j][4][0].toUpperCase()+C[j][4].slice(1);ds.classList.remove('off')},calm?0:160)};
   const MK=`uniform float x,kd;uniform vec2 R;
 float h1(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float aa(float d){return clamp(d/max(fwidth(d),1e-5)+.5,0.,1.);}
