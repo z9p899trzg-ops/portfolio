@@ -75,9 +75,9 @@ void main(){vec3 p=f(g),px=f(g+vec2(.01,0)),py=f(g+vec2(0,.01));vec3 n=normalize
   const C=[['pao','#f1ece0','#0c7a45','#0c4a2c','who needs the luck?','Panathinaikos, Athens','The shamrock has been their badge since 1918.'],
    ['paris','#17306e','#e9e7df','#f2efe6','which stop is this?','Paris Basketball','Metro line 12 stops by their arena. The shirt is tiled like the station.'],
    ['partizan','#c9c3b7','#151515','#151515','does anyone live here?','Partizan, Belgrade','The Genex Tower, two towers and a bridge. On the shirt, the name is the bridge.'],
-   ['fener','#7fbbdd','#0a1a4a','#0a1a4a','whose light is it?','Fenerbahçe, Istanbul','The name means lighthouse garden. A sultan ordered the first light there in 1562.'],
+   ['fener','#7fbbdd','#0a1a4a','#0a1a4a','whose light is it?','Fenerbahçe, Istanbul','The name means lighthouse garden. A sultan ordered a light there in 1562.'],
    ['zalgiris','#0b4a2f','#bfe3c6','#dcefdc','who fought in here?','Žalgiris, Kaunas','Grunwald, 1410. The name was read as green forest. In Lithuanian that is žalgiris.'],
-   ['trieste','#f4c6bf','#b8141f','#7d0c15','who opened the window?','Trieste','The wind is called the bora. On bad days the city puts up ropes so people can walk.'],
+   ['trieste','#f4c6bf','#b8141f','#7d0c15','who opened the window?','Trieste','The wind is called the bora. On bad days the city used to put up ropes so people could walk.'],
    ['kanazawa','#3a287a','#e3c95f','#f1e6b8','who tied the trees?','Kanazawa Samuraiz','Every winter Kenroku-en garden ties its branches up with rope, so the snow doesn’t break them.'],
    ['detroit_city','#1b7f7b','#f3e2c0','#fff3dc','where do I park?','Detroit, City Edition','In a theatre. The Michigan Theatre opened in 1926 with 4,050 seats. Now it is a parking garage.']],N=C.length,rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
   const NR=[25,2,1,21,17,4,14,2],CT=['Athens','Paris','Belgrade','Istanbul','Kaunas','Trieste','Kanazawa','Detroit'],nx=$('#nx');dots.innerHTML=C.map((k,i)=>`<button aria-label="${k[5]}" data-i="${i}">${NR[i]}</button>`).join('');dots.onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
